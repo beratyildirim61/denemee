@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #161920;
+      --line: rgba(255, 255, 255, 0.08);
+      --text: #f3f1ec;
+      --muted: #9ba1b0;
+      --accent: #d8b48a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 56px 20px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(216, 180, 138, 0.08), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Fraunces", Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      cursor: pointer;
+    }
+
+    .frame {
+      width: 100%;
+      max-width: 600px;
+      min-height: 520px;
+      padding: 56px 52px;
+      border-radius: 28px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .poem {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    body.hidden .poem {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .poem-title {
+      margin: 0 0 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      font-size: clamp(1.85rem, 4vw, 2.35rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .stanza {
+      margin: 0 0 30px;
+    }
+
+    .stanza:last-child {
+      margin-bottom: 0;
+    }
+
+    p {
+      margin: 0;
+      font-size: clamp(1.12rem, 2vw, 1.28rem);
+      font-weight: 400;
+      line-height: 1.9;
+      color: var(--text);
+    }
+
+    @media (max-width: 560px) {
+      .frame {
+        padding: 36px 24px;
+        border-radius: 20px;
+        min-height: 440px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame" aria-live="polite">
+    <div class="poem" id="poem">
+      <h1 class="poem-title">9. Yön</h1>
+
+      <section class="stanza">
+        <p>Benim pusulamda dokuz yön vardır,</p>
+        <p>Herkesin pusulası kuzeyi gösterir,</p>
+        <p>Benimkisi hep Eslem’dedir.</p>
+        <p>Bazı gözler vardır,</p>
+        <p>Bakmayı değil görmeyi öğretir,</p>
+        <p>Bazı sessizlikler vardır, huzuru öğretir.</p>
+      </section>
+
+      <section class="stanza">
+        <p>Seni o seslerin içinden alıp getiren,</p>
+        <p>O sessizlikte seni mutlu yapan,</p>
+        <p>Bir sinirin bile sevgiden geldiğini öğreten,</p>
+        <p>Bir bakışın ne kadar anlam yüklediğini gösteren,</p>
+        <p>Bazen de en ufak şeyi bıkmadan anlatan.</p>
+      </section>
+
+      <section class="stanza">
+        <p>Gülüşü, sesi ve saçları için ayrı şiir yazılır,</p>
+        <p>Ama ondan öte bunlara yazılır,</p>
+        <p>Şimdi bu kadar yazılır.</p>
+        <p>Devamı olursa ne kadar sinirleneceğini biliyorum,</p>
+        <p>Ama o sinirli hâlinde bile onu ne kadar çok seveceğimi o da biliyor.</p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("click", () => {
+      document.body.classList.toggle("hidden");
+    });
+  </script>
+</body>
+</html>
